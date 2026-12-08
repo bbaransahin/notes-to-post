@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="introduction"><p class="eyebrow">A STUDY JOURNAL</p><h1>Learning, in my<br><em>own words.</em></h1><p class="lede">Ideas worth keeping. Connections worth drawing.<br>A growing collection of things I’m learning.</p></section>
+<section class="journal" aria-labelledby="journal-heading"><div class="journal-heading"><h2 id="journal-heading">The notes</h2>{% if posts %}<label class="search-label"><span class="sr-only">Search notes</span><input id="search" type="search" placeholder="Find an idea…" autocomplete="off"></label>{% endif %}</div>
+<p id="search-status" class="sr-only" aria-live="polite"></p>
+<div id="post-list">{% for record in posts %}<article class="entry" data-search="{{ (record.post.title ~ ' ' ~ record.post.tags|join(' ') ~ ' ' ~ record.post.overview)|lower }}"><div class="entry-meta"><time datetime="{{ record.date }}">{{ record.date }}</time><span>{{ record.minutes }} min read</span></div><h3><a href="{{ record.url }}">{{ record.post.title }}</a></h3><p>{{ record.post.overview }}</p><div class="tags">{% for tag in record.post.tags %}<span>{{ tag }}</span>{% endfor %}</div></article>{% else %}<p class="empty">A quiet place for the next thing I learn.</p>{% endfor %}</div>
+<p id="no-results" class="empty" hidden>No notes match that idea.</p>
+</section>
+{% endblock %}
