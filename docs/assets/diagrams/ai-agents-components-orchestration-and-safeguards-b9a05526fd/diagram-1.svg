@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="363pt" height="190pt" viewBox="0.00 0.00 363.00 190.00" role="img">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 164.33)">
+<title>G</title>
+
+<g id="node1" class="node">
+<title>n0</title>
+<ellipse fill="none" stroke="#718078" cx="134.46" cy="-112.14" rx="50.15" ry="26.98" />
+<text text-anchor="middle" x="134.46" y="-106.89" font-family="sans-serif" font-size="15.00" fill="#35443c">Agent</text>
+</g>
+
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="none" stroke="#718078" d="M58.92,-38.16C58.92,-38.16 12,-38.16 12,-38.16 6,-38.16 0,-32.16 0,-26.16 0,-26.16 0,-12 0,-12 0,-6 6,0 12,0 12,0 58.92,0 58.92,0 64.92,0 70.92,-6 70.92,-12 70.92,-12 70.92,-26.16 70.92,-26.16 70.92,-32.16 64.92,-38.16 58.92,-38.16" />
+<text text-anchor="middle" x="35.46" y="-13.83" font-family="sans-serif" font-size="15.00" fill="#35443c">Model</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>n0-&gt;n1</title>
+<path fill="none" stroke="#718078" d="M109.73,-88.4C93.01,-73.02 71.2,-52.96 55.55,-38.56" />
+</g>
+
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="none" stroke="#718078" d="M153.8,-38.16C153.8,-38.16 115.12,-38.16 115.12,-38.16 109.12,-38.16 103.12,-32.16 103.12,-26.16 103.12,-26.16 103.12,-12 103.12,-12 103.12,-6 109.12,0 115.12,0 115.12,0 153.8,0 153.8,0 159.8,0 165.8,-6 165.8,-12 165.8,-12 165.8,-26.16 165.8,-26.16 165.8,-32.16 159.8,-38.16 153.8,-38.16" />
+<text text-anchor="middle" x="134.46" y="-13.83" font-family="sans-serif" font-size="15.00" fill="#35443c">Tools</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>n0-&gt;n2</title>
+<path fill="none" stroke="#718078" d="M134.46,-84.8C134.46,-69.99 134.46,-51.86 134.46,-38.56" />
+</g>
+
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="none" stroke="#718078" d="M300.67,-38.16C300.67,-38.16 210.25,-38.16 210.25,-38.16 204.25,-38.16 198.25,-32.16 198.25,-26.16 198.25,-26.16 198.25,-12 198.25,-12 198.25,-6 204.25,0 210.25,0 210.25,0 300.67,0 300.67,0 306.67,0 312.67,-6 312.67,-12 312.67,-12 312.67,-26.16 312.67,-26.16 312.67,-32.16 306.67,-38.16 300.67,-38.16" />
+<text text-anchor="middle" x="255.46" y="-13.83" font-family="sans-serif" font-size="15.00" fill="#35443c">Instructions</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>n0-&gt;n3</title>
+<path fill="none" stroke="#718078" d="M163.14,-89.56C183.82,-73.99 211.45,-53.2 231.07,-38.43" />
+</g>
+</g>
+</svg>

@@ -1,0 +1,134 @@
+{
+  "identity": "b9a05526fdb52a0a0b5f8e6fc1e15cee6ece43fd26f71db210c77e99e09b71bf",
+  "slug": "ai-agents-components-orchestration-and-safeguards-b9a05526fd",
+  "date": "2026-12-08",
+  "post": {
+    "corrections": [],
+    "language": "en",
+    "overview": "When agents are useful and how to structure them: Model, Tools and Instructions, single vs multi-agent orchestration, guardrails, and human-in-the-loop triggers.",
+    "privacy_safe": true,
+    "sections": [
+      {
+        "diagram_ids": [],
+        "heading": "When Agents Fit",
+        "markdown": "Agents are suited where rule-based approaches fall short:\n\n- Difficult-to-maintain rules\n- Complex decision-making\n- Heavy reliance on unstructured data",
+        "note_ids": [
+          "reason"
+        ]
+      },
+      {
+        "diagram_ids": [
+          "d1"
+        ],
+        "heading": "Agent Components",
+        "markdown": "An agent consists of three core components: **Model**, **Tools**, and **Instructions**.\n\n**Model:** Start with a big model and establish success criteria, then switch to smaller models where accuracy remains acceptable.\n\n**Tools:** Types are Data, Action, and Orchestration.\n\n**Instructions:**\n\n- Use existing docs\n- Break down tasks\n- Define clear actions\n- Cover edge cases",
+        "note_ids": [
+          "agent",
+          "model",
+          "tools",
+          "instructions",
+          "model-selection",
+          "tools-types",
+          "instructions-guidance"
+        ]
+      },
+      {
+        "diagram_ids": [],
+        "heading": "Orchestration: Single vs Multi-Agent",
+        "markdown": "**Single agent:** Use template instructions adaptable to a variety of workflows — prefer this as much as possible. Complex logic and tool overload are the reason to switch to multi-agent.\n\n**Multi-agent:** Two patterns:\n\n- **Manager:** One agent leads the whole process and speaks directly to the user.\n- **Decentralized:** A specialized agent takes care of its task and communicates directly with the user.",
+        "note_ids": [
+          "orchestration",
+          "single-agent",
+          "multi-agent",
+          "manager-agent",
+          "decentralized"
+        ]
+      },
+      {
+        "diagram_ids": [],
+        "heading": "Guardrails",
+        "markdown": "Guardrails:\n\n- Relevance\n- Safety\n- PII\n- Moderation\n- Tool safeguard\n- Rules-based protections\n- Output validation\n\nA concurrent guardrail runs while the primary agent produces outputs.",
+        "note_ids": [
+          "guardrails",
+          "concurrent-guardrail"
+        ]
+      },
+      {
+        "diagram_ids": [],
+        "heading": "Human in the Loop",
+        "markdown": "Escalate to a human when:\n\n- Failure thresholds are exceeded\n- Actions are high-risk",
+        "note_ids": [
+          "hitl"
+        ]
+      }
+    ],
+    "tags": [
+      "ai-agents",
+      "model-selection",
+      "tools",
+      "instructions",
+      "orchestration",
+      "guardrails",
+      "human-in-the-loop"
+    ],
+    "title": "AI Agents: Components, Orchestration, and Safeguards"
+  },
+  "diagrams": [
+    {
+      "alt": "Hand-drawn hierarchy with Agent in oval on top connected to three boxes below: Model, Tools, Instructions",
+      "caption": "Agent components diagram",
+      "description": "Top ellipse labeled Agent with three plain connecting lines down to three rectangles labeled Model, Tools, Instructions. No arrowheads visible.",
+      "direction": "TB",
+      "edges": [
+        {
+          "directed": false,
+          "label": "",
+          "source": "agent",
+          "target": "model"
+        },
+        {
+          "directed": false,
+          "label": "",
+          "source": "agent",
+          "target": "tools"
+        },
+        {
+          "directed": false,
+          "label": "",
+          "source": "agent",
+          "target": "instructions"
+        }
+      ],
+      "id": "d1",
+      "nodes": [
+        {
+          "id": "agent",
+          "label": "Agent",
+          "shape": "ellipse"
+        },
+        {
+          "id": "model",
+          "label": "Model",
+          "shape": "box"
+        },
+        {
+          "id": "tools",
+          "label": "Tools",
+          "shape": "box"
+        },
+        {
+          "id": "instructions",
+          "label": "Instructions",
+          "shape": "box"
+        }
+      ],
+      "reliable": true
+    }
+  ],
+  "source": {
+    "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/?utm_source=chatgpt.com",
+    "title": "A Practical Guide to Building AI Agents | OpenAI",
+    "author": "",
+    "status": "processed"
+  }
+}

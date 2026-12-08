@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="description" content="A personal journal of ideas studied, connected and understood.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>AI Agents: Components, Orchestration, and Safeguards · Notes to Post</title>
+<link rel="icon" href="/notes-to-post/assets/favicon.svg" type="image/svg+xml">
+<script src="/notes-to-post/assets/js/theme.js"></script>
+<link rel="stylesheet" href="/notes-to-post/assets/css/style.css">
+
+</head>
+<body data-base="/notes-to-post/">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="site-header"><a class="identity" href="/notes-to-post/">notes to post<span class="identity-dot" aria-hidden="true">·</span></a><button id="theme" class="theme" type="button" aria-label="Switch color theme">◐</button></header>
+<main id="main">
+<article class="post" data-content-id="b9a05526fdb52a0a0b5f8e6fc1e15cee6ece43fd26f71db210c77e99e09b71bf"><a class="back" href="/notes-to-post/">← All notes</a><header class="post-header"><div class="entry-meta"><time datetime="2026-12-08">2026-12-08</time><span>1 min read</span></div><h1>AI Agents: Components, Orchestration, and Safeguards</h1><div class="tags"><span>ai-agents</span><span>model-selection</span><span>tools</span><span>instructions</span><span>orchestration</span><span>guardrails</span><span>human-in-the-loop</span></div><p class="standfirst">When agents are useful and how to structure them: Model, Tools and Instructions, single vs multi-agent orchestration, guardrails, and human-in-the-loop triggers.</p></header>
+<div class="prose"><section><h2>When Agents Fit</h2><p>Agents are suited where rule-based approaches fall short:</p>
+<ul>
+<li>Difficult-to-maintain rules</li>
+<li>Complex decision-making</li>
+<li>Heavy reliance on unstructured data</li>
+</ul>
+</section><section><h2>Agent Components</h2><p>An agent consists of three core components: <strong>Model</strong>, <strong>Tools</strong>, and <strong>Instructions</strong>.</p>
+<p><strong>Model:</strong> Start with a big model and establish success criteria, then switch to smaller models where accuracy remains acceptable.</p>
+<p><strong>Tools:</strong> Types are Data, Action, and Orchestration.</p>
+<p><strong>Instructions:</strong></p>
+<ul>
+<li>Use existing docs</li>
+<li>Break down tasks</li>
+<li>Define clear actions</li>
+<li>Cover edge cases</li>
+</ul>
+<figure><div class="diagram"><img src="/notes-to-post/assets/diagrams/ai-agents-components-orchestration-and-safeguards-b9a05526fd/diagram-1.svg" alt="Hand-drawn hierarchy with Agent in oval on top connected to three boxes below: Model, Tools, Instructions" loading="lazy"></div><figcaption>Agent components diagram</figcaption></figure></section><section><h2>Orchestration: Single vs Multi-Agent</h2><p><strong>Single agent:</strong> Use template instructions adaptable to a variety of workflows — prefer this as much as possible. Complex logic and tool overload are the reason to switch to multi-agent.</p>
+<p><strong>Multi-agent:</strong> Two patterns:</p>
+<ul>
+<li><strong>Manager:</strong> One agent leads the whole process and speaks directly to the user.</li>
+<li><strong>Decentralized:</strong> A specialized agent takes care of its task and communicates directly with the user.</li>
+</ul>
+</section><section><h2>Guardrails</h2><p>Guardrails:</p>
+<ul>
+<li>Relevance</li>
+<li>Safety</li>
+<li>PII</li>
+<li>Moderation</li>
+<li>Tool safeguard</li>
+<li>Rules-based protections</li>
+<li>Output validation</li>
+</ul>
+<p>A concurrent guardrail runs while the primary agent produces outputs.</p>
+</section><section><h2>Human in the Loop</h2><p>Escalate to a human when:</p>
+<ul>
+<li>Failure thresholds are exceeded</li>
+<li>Actions are high-risk</li>
+</ul>
+</section>
+</div>
+<div class="source"><span class="eyebrow">ORIGINAL MATERIAL</span><p><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/?utm_source=chatgpt.com" rel="noopener noreferrer">A Practical Guide to Building AI Agents | OpenAI ↗</a></p></div></article>
+</main>
+<footer class="site-footer"><span>Notes, made clear.</span><span>A personal knowledge journal</span></footer>
+</div>
+<script src="/notes-to-post/assets/js/site.js" defer></script>
+</body></html>
