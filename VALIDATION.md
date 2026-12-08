@@ -1,3 +1,36 @@
+# Live retest — 2026-12-08
+
+Network and process permissions have been restored. The previous report below is
+historical and its network blockers no longer apply.
+
+- SSH authenticated as bbaransahin. The implementation was pushed to main, and
+  a separate shallow SSH clone under ignored data/clone-verification succeeded.
+- Authenticated Meta GET /v1/models returned 200 and includes the configured
+  muse-spark-1.3-contributor. Real image, writing and review calls returned 200.
+- First real sample dry run succeeded: 40,606 input / 23,238 output tokens,
+  actual reported model muse-spark-1.3-contributor. It retrieved the original
+  OpenAI webpage (28,099 characters) and rendered the article and diagram.
+  Review found over-literal OCR prose; writer/reviewer prompts were improved so
+  source-supported clarifications are permitted. Shape/arrow instructions were
+  tightened. A revised real sample test is in progress.
+- 29 deterministic tests pass, including new regression tests for reviewer
+  source context, ellipse preservation and undirected edges.
+- 28 Playwright assertions pass across phone/tablet/desktop, light/dark,
+  system preference, persistence, search, navigation, SVG/math and asset loading.
+  Nine screenshots were captured under ignored data/ and inspected.
+- Setup installed video dependencies and prepared the multilingual base Whisper
+  model. A real public 19-second YouTube video (jNQXAC9IVRw) completed metadata,
+  audio-only acquisition, FFmpeg conversion, CPU INT8 transcription, automatic
+  language detection, timestamps and local relevance selection in 14.5 seconds.
+  Its transcript misheard “trunks” as “punks”; transcription is imperfect.
+- Live testing exposed an incompatibility between PyAV 19 and faster-whisper
+  1.2.1. requirements-video.txt now pins av>=11,<19; verified with av 18.1.1.
+- No existing local GitHub API token/CLI credentials are configured. SSH permits
+  code publication but does not administer Pages. Public Pages URL returns 404;
+  the documented one-time main + /docs setting remains necessary.
+
+---
+
 # Delivery validation — 2026-12-08
 
 ## Passed

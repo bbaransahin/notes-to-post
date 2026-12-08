@@ -7,7 +7,7 @@ def arr(item=S, maximum=60):
 def obj(**fields):
     return {'type': 'object', 'properties': fields, 'required': list(fields), 'additionalProperties': False}
 
-NODE = obj(id=S, label=S)
+NODE = obj(id=S, label=S, shape={'type':'string','enum':['box','ellipse']})
 EDGE = obj(source=S, target=S, label=S, directed={'type': 'boolean'})
 DIAGRAM = obj(id=S, description=S, caption=S, alt=S, direction={'type': 'string', 'enum': ['TB','LR']}, nodes=arr(NODE, 30), edges=arr(EDGE, 60), reliable={'type':'boolean'})
 NOTES = obj(subject=S, language=S, readable={'type':'boolean'}, extracted_text=S, concepts=arr(obj(id=S, text=S, parent=S)), relationships=arr(S), diagrams=arr(DIAGRAM, 10), mathematics=arr(S), ambiguities=arr(S), uncertainties=arr(S), private_information=arr(S))

@@ -227,6 +227,27 @@ if __name__=='__main__':
 
 class RecoveryTests(AppTests):
     # Avoid inheriting/rerunning base tests; load_tests below selects only added checks.
+    def test_diagram_preserves_shape_and_plain_connections(self):
+        import xml.etree.ElementTree as ET
+        d=deepcopy(DIAGRAM)
+        d['nodes'][0]['shape']='ellipse'
+        root=ET.fromstring(graphviz(d))
+        self.assertTrue(any(e.tag.endswith('ellipse') for e in root.iter()))
+        edge_groups=[e for e in root.iter() if e.attrib.get('class')=='edge']
+        self.assertFalse(any(e.tag.endswith('polygon') for group in edge_groups for e in group.iter()))
+
+    def test_review_receives_supporting_source_context(self):
+        from notes_to_post.writer import generate
+        from notes_to_post.schema import POST as POST_SCHEMA
+        client=Mock();client.config.root=ROOT
+        package={'notes':deepcopy(NOTES),'relevant_excerpts':[{'chunk':0,'text':'Source clarification'}]}
+        def answer(system,payload,schema,model):
+            if schema is POST_SCHEMA:return deepcopy(POST)
+            self.assertEqual(payload['context']['relevant_excerpts'],package['relevant_excerpts'])
+            return {'approved':True,'issues':[]}
+        client.structured.side_effect=answer
+        self.assertEqual(generate(client,package)['title'],POST['title'])
+
     def test_math_local(self):
         rendered=markdown('Inline $x^2$ and block\n\n$$\\frac{a+b}{2}=c$$',ROOT)
         self.assertEqual(rendered.count('<svg'),2)

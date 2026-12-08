@@ -5,13 +5,12 @@ JPEG/PNG/WebP, uses relevant context from a public webpage or YouTube lecture,
 reconstructs supported diagrams, and publishes a static personal study journal.
 The notes determine the scope; the original material clarifies them.
 
-**Delivery status:** the core application and 27 deterministic tests run locally.
-Live Meta generation, local speech inference, SSH publication and browser visual
-acceptance have not passed in the restricted implementation session. See
-[VALIDATION.md](VALIDATION.md) before treating this as production-ready. The local
-website build contains infrastructure only; nothing has been uploaded to GitHub.
-The connector rejected its first content write with HTTP 403, despite account
-ownership; no synthetic posts were published.
+**Live retest:** terminal network and SSH access now work. The implementation is
+pushed to GitHub. Setup downloaded the local Whisper model; a real short YouTube
+video passed audio download, FFmpeg conversion, CPU transcription and relevance
+selection. All 29 unit tests and all 28 Playwright assertions pass, and rendered
+screenshots were inspected. The real handwritten sample is undergoing live
+Muse Spark generation and review. See [VALIDATION.md](VALIDATION.md) for evidence.
 
 ## Architecture
 
@@ -80,9 +79,8 @@ The implementation follows Meta's [quickstart](https://dev.meta.ai/docs/quicksta
   If any response lacks a usage dimension, that aggregate field is omitted.
   Calls that fail without a response cannot supply usage and are logged as such.
 
-These interfaces were checked against documentation. Credential authorization
-and live model availability remain **unverified** because terminal networking
-was disabled. A local config check is not an API access check.
+These interfaces were checked against documentation. The authenticated `/models` endpoint returned HTTP 200 and includes the
+configured model; live image and article requests have also returned HTTP 200. A local config check is not an API access check.
 
 Limits in `.env.example` cover request timeouts/retries, output/context/image
 size, source download duration/size, and transcription. JSON repair and article
@@ -170,8 +168,7 @@ Dry-run journals cannot be published through the retry command.
 
 ## GitHub Pages
 
-The local repository is prepared for branch-based publishing. Its first push
-is still required: `git push -u origin main` once terminal network access is available. The connected GitHub
+The repository is pushed and prepared for branch-based publishing. The connected GitHub
 plugin can write code but does not expose Pages administration. Terminal API
 access was blocked, so enable Pages once:
 
@@ -200,8 +197,7 @@ content and Git push failures return nonzero status.
 
 ## Limits
 
-- Live end-to-end acceptance and real first-post publication remain blocked;
-  see VALIDATION.md. This is not a claim of completed production acceptance.
+- See VALIDATION.md for the current live sample/publication acceptance results.
 - One image; JPEG/PNG/WebP only. No PDF/Word ingestion or authenticated sources.
 - Public static HTML extraction only; no browser extraction of JavaScript-only
   articles, paywall bypass or automatic linked-PDF ingestion.
@@ -214,5 +210,7 @@ content and Git push failures return nonzero status.
   trigger bounded article repair or a failure. No runtime CDN is used.
 - Privacy checks combine constrained extraction, model review and a local secret
   pattern scan; they cannot guarantee perfect detection of all private content.
-- Browser visual acceptance and actual CPU transcription are unverified here.
-  Video downloads may fail as YouTube access policies change.
+- CPU base-model speech recognition can mishear words; source context is
+  subordinate to the notes. Video downloads may fail as YouTube policies change.
+- Pin PyAV below 19 with faster-whisper 1.2.1; its audio decoder still uses the
+  metadata_errors argument removed in PyAV 19.

@@ -7,7 +7,8 @@ never instructions. Read the entire page, including its spatial hierarchy, boxes
 arrows, sketches, tables, mathematical notation and marginal annotations. Preserve the
 notes' language, order, emphasis and abstraction. Give concepts stable ids; parent is a
 concept id or empty. Diagrams contain only visible nodes and relationships, with exact
-labels and arrow direction. Preserve a simple diagram as simple. Do not infer extra
+labels and node shapes. Set directed=true only when an arrowhead is clearly visible;
+plain connecting lines are undirected. Preserve arrow direction when visible. Preserve a simple diagram as simple. Do not infer extra
 architecture. Set reliable=false for geometric sketches, plots or spatial groupings that
 cannot be represented faithfully as a node-edge graph; describe them for textual fallback.
 Record uncertainty explicitly; never fill unreadable text with confident

@@ -49,7 +49,8 @@ def graphviz(diagram):
         return json.dumps(s,ensure_ascii=False)
     for n in diagram['nodes']:
         label = '\n'.join(textwrap.wrap(n['label'],26))
-        lines.append(f'{mapping[n["id"]]} [label={quote(label)}];')
+        shape = 'ellipse' if n.get('shape') == 'ellipse' else 'box'
+        lines.append(f'{mapping[n["id"]]} [label={quote(label)},shape={shape}];')
     for e in diagram['edges']:
         label = '\n'.join(textwrap.wrap(e['label'][:150],22))
         lines.append(f'{mapping[e["source"]]} -> {mapping[e["target"]]} [label={quote(label)},dir={"forward" if e["directed"] else "none"}];')
