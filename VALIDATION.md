@@ -12,7 +12,21 @@ historical and its network blockers no longer apply.
   OpenAI webpage (28,099 characters) and rendered the article and diagram.
   Review found over-literal OCR prose; writer/reviewer prompts were improved so
   source-supported clarifications are permitted. Shape/arrow instructions were
-  tightened. A revised real sample test is in progress.
+  tightened. The revised real dry run passed (35,907 input / 15,106 output tokens).
+  Its article and diagram were inspected against the photograph and rendered
+  in both mobile themes without overflow.
+- Real AgentOps manifest fallback passed using the actual notes and an
+  inaccessible example.invalid source. It emitted a valid successful preview
+  result with Source: unavailable (23,131 input / 14,953 output tokens).
+- The normal AgentOps command with actual inputs passed the complete model,
+  source, rendering, validation, commit and SSH push workflow. First post:
+  AI Agents: Components, Orchestration, and Safeguards. Publication commit:
+  49ccc4e8706392d8ccd152f1d467c0e09faf8d76. Actual model:
+  muse-spark-1.3-contributor; 36,080 input / 15,235 output tokens.
+- Replaying that same manifest/run id passed without another API call, commit
+  or duplicate post. Process result lines were parsed and validated.
+- First article expected URL (not yet live):
+  https://bbaransahin.github.io/notes-to-post/posts/ai-agents-components-orchestration-and-safeguards-b9a05526fd/
 - 29 deterministic tests pass, including new regression tests for reviewer
   source context, ellipse preservation and undirected edges.
 - 28 Playwright assertions pass across phone/tablet/desktop, light/dark,

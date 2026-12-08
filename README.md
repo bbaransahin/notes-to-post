@@ -9,8 +9,10 @@ The notes determine the scope; the original material clarifies them.
 pushed to GitHub. Setup downloaded the local Whisper model; a real short YouTube
 video passed audio download, FFmpeg conversion, CPU transcription and relevance
 selection. All 29 unit tests and all 28 Playwright assertions pass, and rendered
-screenshots were inspected. The real handwritten sample is undergoing live
-Muse Spark generation and review. See [VALIDATION.md](VALIDATION.md) for evidence.
+screenshots were inspected. The real handwritten sample passed live
+Muse Spark generation and review, and a normal AgentOps manifest run automatically
+committed and pushed the first post. Duplicate replay caused no model call or new
+commit. GitHub Pages still needs its one-time activation. See [VALIDATION.md](VALIDATION.md) for evidence.
 
 ## Architecture
 
