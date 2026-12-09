@@ -130,5 +130,12 @@
     "title": "A Practical Guide to Building AI Agents | OpenAI",
     "author": "",
     "status": "processed"
+  },
+  "attachments": {
+    "source_url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/?utm_source=chatgpt.com",
+    "notes_image": {
+      "file": "ai-agents-components-orchestration-and-safeguards-b9a05526fd.jpg",
+      "alt": "Photograph of handwritten study notes about AI agents, orchestration and safeguards"
+    }
   }
 }

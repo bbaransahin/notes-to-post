@@ -4,6 +4,7 @@ import logging
 import os
 from pathlib import Path
 from datetime import datetime, timezone
+from .attachments import public_filename
 from .context import align
 from .models import ModelClient
 from .publisher import publication_lock, write_json, sync, publish, verify_live, clean, git
@@ -90,14 +91,22 @@ def execute(config, args, usage):
                 post = generate(client,align(notes,source,config.context_chars))
                 validate_post(post,notes)
                 # Only public, polished content is retained; no raw model responses or note transcript.
-                record = {'identity':identity,'slug':slugify(post['title'],identity),
+                # Original uploads, extracts and secrets never enter the record or docs.
+                slug = slugify(post['title'],identity)
+                record = {'identity':identity,'slug':slug,
                           'date':datetime.now(timezone.utc).date().isoformat(),'post':post,
                           'diagrams':notes['diagrams'],
-                          'source':{'url':source.url,'title':source.title,'author':source.author,'status':source.status}}
+                          'source':{'url':source.url,'title':source.title,'author':source.author,'status':source.status},
+                          'attachments':{'source_url':source.url}}
+                if config.publish_notes_image:
+                    record['attachments']['notes_image'] = {
+                        'file': public_filename(slug),
+                        'alt': ('Photograph of handwritten study notes: ' + post['title'])[:300]}
                 write_json(directory/'post.json',record)
                 state['source_warning'] = source.warning
                 log.info('Rendering and validating the static website')
-                build(config,[r for r in records(config.root) if r['identity'] != identity]+[record],directory/'site')
+                notes_images = {slug: Path(args.image)} if config.publish_notes_image else None
+                build(config,[r for r in records(config.root) if r['identity'] != identity]+[record],directory/'site',notes_images)
             finally:
                 state['usage_calls'] = usage.calls
                 write_json(journal,state)

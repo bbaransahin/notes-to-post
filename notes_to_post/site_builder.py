@@ -10,6 +10,7 @@ from .sources import validate_url
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markdown_it import MarkdownIt
 import bleach
+from .attachments import NOTES_SUBDIR, make_public_image, view as attachment_view
 from .diagrams import render
 from .validation import validate_post, validate_site
 
@@ -44,10 +45,12 @@ def markdown(text, root):
     return rendered
 
 
-def build(config, records, destination):
+def build(config, records, destination, notes_images=None):
     destination.mkdir(parents=True,exist_ok=True)
     (destination/'.nojekyll').touch()
     shutil.copytree(config.root/'static',destination/'assets',dirs_exist_ok=True)
+    (destination/NOTES_SUBDIR).mkdir(parents=True, exist_ok=True)
+    notes_images = notes_images or {}
     if (config.root/'node_modules/katex/dist').exists():
         dist = config.root/'node_modules/katex/dist'
         (destination/'assets/katex').mkdir(parents=True,exist_ok=True)
@@ -59,12 +62,27 @@ def build(config, records, destination):
     posts, seen = [], set()
     for record in sorted(records,key=lambda r:r['date'],reverse=True):
         validate_url(record['source']['url'])
+        attachments = attachment_view(record, base)
         post = record['post']
         validate_post(post)
         slug = record['slug']
         if not re.fullmatch(r'[a-z0-9-]{1,100}',slug) or slug in seen:
             raise ValueError('Invalid or duplicate post slug')
         seen.add(slug)
+        if attachments['notes_url']:
+            filename = attachments['notes_url'].rsplit('/', 1)[-1]
+            target_image = destination/NOTES_SUBDIR/filename
+            if slug in notes_images and notes_images[slug] is not None:
+                make_public_image(notes_images[slug], target_image)
+            elif not target_image.exists():
+                # Preserve an already published image across rebuilds without
+                # needing the private original again.
+                published = config.root/'docs'/NOTES_SUBDIR/filename
+                if published.is_file():
+                    target_image.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(published, target_image)
+                else:
+                    raise ValueError('Public notes image is missing for post ' + slug)
         diagram_directory = destination/'assets/diagrams'/slug
         diagram_directory.mkdir(parents=True,exist_ok=True)
         diagrams = {}
@@ -74,7 +92,7 @@ def build(config, records, destination):
             diagrams[diagram['id']] = asset
         minutes = max(1,round(sum(len(s['markdown'].split()) for s in post['sections'])/210))
         url = base+f'posts/{slug}/'
-        view = {**record,'minutes':minutes,'url':url,'diagrams':diagrams}
+        view = {**record,'minutes':minutes,'url':url,'diagrams':diagrams,'attachments_view':attachments}
         for section in post['sections']:
             if any(d not in diagrams for d in section['diagram_ids']):
                 raise ValueError('Missing diagram for article section')

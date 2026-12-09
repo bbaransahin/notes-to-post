@@ -31,6 +31,16 @@ audio and timestamped transcripts are removed when source processing finishes.
 Original photos, raw extraction, full transcripts, model responses, caches and
 credentials never belong in the published directory or Git index.
 
+Each post renders a compact accessible **Attachments** section below and outside
+the article prose with **Open original notes image** and **Open study source**.
+Both links come from structured per-post metadata (`attachments.notes_image` and
+the validated `source.url`), never from model-written Markdown, and unsafe
+source URLs are rejected before rendering. Public notes images are an explicit
+opt-in: set `PUBLISH_NOTES_IMAGE=1` for future runs to publish an EXIF-stripped
+JPEG copy under the site base path (`/notes-to-post/assets/notes/<slug>.jpg`).
+The default (`0`/unset) publishes no photo, keeps original uploads private, and
+requires no new AgentOps inputs; posts without attachments still render.
+
 ## Installation
 
 On Arch Linux, install missing system tools:

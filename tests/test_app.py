@@ -188,6 +188,90 @@ class AppTests(unittest.TestCase):
         validate_site(dest)
         self.assertNotIn('<script>',markdown('<script>alert(1)</script>',ROOT))
 
+    def test_attachments_image_stripped_and_served(self):
+        from notes_to_post.attachments import make_public_image, public_filename
+        from PIL import Image
+        raw = self.root/'raw.jpg'
+        exif = Image.Exif(); exif[274] = 6; exif[271] = 'Camera'
+        Image.new('RGB', (800, 600), 'white').save(raw, exif=exif)
+        dest = self.root/'public.jpg'
+        make_public_image(raw, dest)
+        out = Image.open(dest)
+        self.assertEqual(out.format, 'JPEG')
+        self.assertFalse(out.getexif())
+        self.assertTrue(dest.stat().st_size > 0)
+        config = self.config()
+        r = record()
+        slug = r['slug']
+        r['attachments'] = {'source_url': r['source']['url'],
+                            'notes_image': {'file': public_filename(slug), 'alt': 'Photograph of handwritten study notes about a process'}}
+        site = self.root/'site'
+        build(config, [r], site, {slug: raw})
+        target = site/'assets/notes'/public_filename(slug)
+        self.assertTrue(target.is_file())
+        self.assertFalse(Image.open(target).getexif())
+        validate_site(site, config.base_path)
+
+    def test_attachments_section_outside_prose(self):
+        from bs4 import BeautifulSoup
+        config = self.config()
+        r = record()
+        slug = r['slug']
+        from notes_to_post.attachments import public_filename
+        r['attachments'] = {'source_url': r['source']['url'],
+                            'notes_image': {'file': public_filename(slug), 'alt': 'Photograph of handwritten study notes about a process'}}
+        site = self.root/'site'
+        build(config, [r], site, {slug: self.image})
+        html = (site/'posts'/slug/'index.html').read_text()
+        soup = BeautifulSoup(html, 'html.parser')
+        article = soup.find('article')
+        prose = article.find('div', class_='prose')
+        section = article.find('section', class_='attachments')
+        self.assertIsNotNone(section)
+        self.assertEqual(section.get('aria-labelledby'), 'attachments-heading')
+        self.assertIsNone(prose.find('section', class_='attachments'))
+        self.assertNotIn('Open original notes image', prose.get_text())
+        self.assertNotIn('Open study source', prose.get_text())
+        links = {a.get_text().strip(): a.get('href') for a in section.find_all('a')}
+        self.assertIn('Open original notes image', links)
+        self.assertTrue(any(k.startswith('Open study source') for k in links))
+        notes_href = links['Open original notes image']
+        self.assertEqual(notes_href, config.base_path + 'assets/notes/' + public_filename(slug))
+        self.assertTrue((site/'assets/notes'/public_filename(slug)).is_file())
+        source_href = next(v for k, v in links.items() if k.startswith('Open study source'))
+        self.assertEqual(source_href, r['source']['url'])
+
+    def test_attachments_unsafe_url_rejected(self):
+        from copy import deepcopy
+        config = self.config()
+        for bad in ['javascript:alert(1)', 'file:///etc/passwd', 'https://user:pw@example.com', 'http://example.com:9000/x']:
+            r = record()
+            r['source']['url'] = bad
+            with self.assertRaises(ValueError):
+                build(config, [r], self.root/'site')
+            r = record()
+            r['attachments'] = {'source_url': bad}
+            with self.assertRaises(ValueError):
+                build(config, [r], self.root/'site-bad')
+        r = record()
+        r['attachments'] = {'source_url': r['source']['url'], 'notes_image': {'file': '../escape.jpg', 'alt': 'Photograph of handwritten study notes about a process'}}
+        with self.assertRaises(ValueError):
+            build(config, [r], self.root/'site-escape')
+
+    def test_attachments_legacy_post_renders(self):
+        from bs4 import BeautifulSoup
+        config = self.config()
+        r = record()
+        self.assertNotIn('attachments', r)
+        site = self.root/'site'
+        build(config, [r], site)
+        soup = BeautifulSoup((site/'posts'/r['slug']/'index.html').read_text(), 'html.parser')
+        section = soup.find('section', class_='attachments')
+        self.assertIsNotNone(section)
+        links = [a.get_text().strip() for a in section.find_all('a')]
+        self.assertFalse(any(t == 'Open original notes image' for t in links))
+        self.assertTrue(any(t.startswith('Open study source') for t in links))
+
     def test_lock(self):
         with publication_lock(self.root),self.assertRaises(RuntimeError):
             with publication_lock(self.root):pass

@@ -14,6 +14,8 @@ examples/*
 *.jpeg
 *.png
 *.webp
+# Public EXIF-stripped notes images are an explicit opt-in publishing artifact.
+!docs/assets/notes/*.jpg
 *.mp3
 *.wav
 *.m4a

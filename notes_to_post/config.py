@@ -44,6 +44,7 @@ class Config:
     transcription_seconds: int = 1800
     image_edge: int = 3200
     base_path: str = '/notes-to-post/'
+    publish_notes_image: bool = False
 
     @classmethod
     def load(cls):
@@ -62,7 +63,8 @@ class Config:
                    whisper_model=os.getenv('WHISPER_MODEL', 'base'),
                    whisper_threads=integer('WHISPER_THREADS', 3, 1, 8),
                    transcription_seconds=integer('TRANSCRIPTION_TIMEOUT', 1800, 10, 7200),
-                   image_edge=integer('IMAGE_MAX_EDGE', 3200, 1600, 5000))
+                   image_edge=integer('IMAGE_MAX_EDGE', 3200, 1600, 5000),
+                   publish_notes_image=os.getenv('PUBLISH_NOTES_IMAGE', '0').strip().lower() in {'1', 'true', 'yes'})
 
     def validate_model(self):
         if not self.api_key:
